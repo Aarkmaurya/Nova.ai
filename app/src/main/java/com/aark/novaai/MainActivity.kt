@@ -14,6 +14,7 @@ import com.aark.novaai.security.ApiKeyManager
 import com.aark.novaai.ui.ApiSettingsScreen
 import com.aark.novaai.ui.ChatScreen
 import com.aark.novaai.ui.HomeDashboardScreen
+import com.aark.novaai.ui.HistoryScreen
 import com.aark.novaai.voice.VoiceManager
 import java.util.concurrent.ExecutorService
 import java.util.concurrent.Executors
@@ -37,6 +38,7 @@ class MainActivity : Activity() {
         private const val SCREEN_HOME = "home"
         private const val SCREEN_SETTINGS = "settings"
         private const val SCREEN_CHAT = "chat"
+        private const val SCREEN_HISTORY = "history"
     }
 
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -81,7 +83,7 @@ class MainActivity : Activity() {
     @Suppress("DEPRECATION")
     override fun onBackPressed() {
         when (currentScreen) {
-            SCREEN_CHAT, SCREEN_SETTINGS -> showHome()
+            SCREEN_CHAT, SCREEN_SETTINGS, SCREEN_HISTORY -> showHome()
             else -> super.onBackPressed()
         }
     }
@@ -99,14 +101,14 @@ class MainActivity : Activity() {
 
     private fun applyChatSystemBars(chat: Boolean) {
         if (chat) {
-            window.statusBarColor = Color.rgb(232, 226, 241)
-            window.navigationBarColor = Color.rgb(224, 231, 249)
+            window.statusBarColor = NovaPalette.backgroundAlt
+            window.navigationBarColor = NovaPalette.navigationBar
             window.decorView.systemUiVisibility =
                 View.SYSTEM_UI_FLAG_LIGHT_STATUS_BAR or View.SYSTEM_UI_FLAG_LIGHT_NAVIGATION_BAR
         } else {
             window.statusBarColor = NovaPalette.background
             window.navigationBarColor = NovaPalette.navigationBar
-            window.decorView.systemUiVisibility = 0
+            window.decorView.systemUiVisibility = View.SYSTEM_UI_FLAG_LIGHT_STATUS_BAR or View.SYSTEM_UI_FLAG_LIGHT_NAVIGATION_BAR
         }
     }
 
@@ -115,7 +117,41 @@ class MainActivity : Activity() {
         stopVoiceConversation()
         chatScreen = null
         currentScreen = SCREEN_HOME
-        HomeDashboardScreen(this, ::showApiSettings, ::showChat).show()
+        HomeDashboardScreen(this, ::showApiSettings, ::startNewChatFromHome, ::showHistory).show()
+    }
+
+    private fun startNewChatFromHome() {
+        if (requestRunning) return
+        chatManager.createNewChat()
+        showChat()
+    }
+
+    private fun showHistory() {
+        stopVoiceConversation()
+        chatScreen = null
+        currentScreen = SCREEN_HISTORY
+        applyChatSystemBars(false)
+        showHistoryScreen()
+    }
+
+    private fun showHistoryScreen() {
+        HistoryScreen(this, chatManager.listSessions(), ::showHome, ::openHistorySession, ::deleteHistorySession).show()
+    }
+
+    private fun openHistorySession(id: String) {
+        if (!chatManager.openSession(id)) {
+            Toast.makeText(this, "This conversation could not be opened.", Toast.LENGTH_SHORT).show()
+            showHistoryScreen()
+            return
+        }
+        showChat()
+    }
+
+    private fun deleteHistorySession(id: String) {
+        if (!chatManager.deleteSession(id)) {
+            Toast.makeText(this, "Keep at least one saved conversation.", Toast.LENGTH_SHORT).show()
+        }
+        showHistoryScreen()
     }
 
     private fun showApiSettings() {
