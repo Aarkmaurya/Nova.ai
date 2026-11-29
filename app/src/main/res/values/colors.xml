@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="nova_indigo">#5455D6</color>
+    <color name="nova_lavender">#A4B4E1</color>
+    <color name="nova_lilac">#E1B8F1</color>
+    <color name="nova_peach">#E8CCB5</color>
+    <color name="nova_background">#F5E8E1</color>
+    <color name="nova_ink">#191822</color>
+    <color name="nova_icon_background">#5455D6</color>
+</resources>
