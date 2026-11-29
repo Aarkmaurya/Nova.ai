@@ -4,6 +4,8 @@ import android.Manifest
 import android.app.Activity
 import android.content.pm.PackageManager
 import android.os.Bundle
+import android.graphics.Color
+import android.view.View
 import android.widget.Toast
 import com.aark.novaai.ai.GeminiStreamingClient
 import com.aark.novaai.chat.ChatManager
@@ -39,13 +41,16 @@ class MainActivity : Activity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        window.statusBarColor = NovaPalette.background
-        window.navigationBarColor = NovaPalette.navigationBar
+        applyChatSystemBars(false)
         voiceManager = VoiceManager(this, object : VoiceManager.Listener {
             override fun onListeningReady() {
                 listeningForSpeech = true
-                chatScreen?.setMicActive(true)
-                chatScreen?.setVoiceModeState(true, "Listening…")
+                if (voiceConversationEnabled) {
+                    chatScreen?.setVoiceModeState(true, "Listening…")
+                } else {
+                    chatScreen?.setMicActive(true)
+                    chatScreen?.setStatus("Listening…")
+                }
             }
 
             override fun onPartialTranscript(text: String) {
@@ -91,7 +96,22 @@ class MainActivity : Activity() {
         super.onDestroy()
     }
 
+
+    private fun applyChatSystemBars(chat: Boolean) {
+        if (chat) {
+            window.statusBarColor = Color.rgb(232, 226, 241)
+            window.navigationBarColor = Color.rgb(224, 231, 249)
+            window.decorView.systemUiVisibility =
+                View.SYSTEM_UI_FLAG_LIGHT_STATUS_BAR or View.SYSTEM_UI_FLAG_LIGHT_NAVIGATION_BAR
+        } else {
+            window.statusBarColor = NovaPalette.background
+            window.navigationBarColor = NovaPalette.navigationBar
+            window.decorView.systemUiVisibility = 0
+        }
+    }
+
     private fun showHome() {
+        applyChatSystemBars(false)
         stopVoiceConversation()
         chatScreen = null
         currentScreen = SCREEN_HOME
@@ -106,6 +126,7 @@ class MainActivity : Activity() {
     }
 
     private fun showChat() {
+        applyChatSystemBars(true)
         currentScreen = SCREEN_CHAT
         val screen = ChatScreen(
             this, ::showHome, ::startNewChat, ::sendMessage, { stopRequest() },
@@ -173,7 +194,7 @@ class MainActivity : Activity() {
                 if (!isFinishing) {
                     if (liveResponse == null) liveResponse = chatScreen?.addStreamingBubble()
                     liveResponse?.text = text
-                    chatScreen?.scrollToBottom()
+                    chatScreen?.scrollIfNearBottom()
                 }
             }
 
