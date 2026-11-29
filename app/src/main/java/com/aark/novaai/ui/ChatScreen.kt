@@ -15,12 +15,14 @@ import android.view.inputmethod.InputMethodManager
 import android.content.Context
 import android.widget.EditText
 import android.widget.LinearLayout
+import android.widget.ImageView
 import android.widget.PopupMenu
 import android.widget.ScrollView
 import android.widget.TextView
 import android.widget.Toast
 import android.text.Editable
 import android.text.TextWatcher
+import com.aark.novaai.R
 import com.aark.novaai.core.NovaPalette
 import com.aark.novaai.ui.components.NovaUi
 import org.json.JSONArray
@@ -71,9 +73,18 @@ class ChatScreen(
         }
         val menu = roundControl("☰", 21f, Color.BLACK, Color.rgb(255, 255, 255), "Open navigation") { onHome() }
         header.addView(menu, LinearLayout.LayoutParams(NovaUi.dp(activity, 46), NovaUi.dp(activity, 46)))
+        val logo = ImageView(activity).apply {
+            setImageResource(R.drawable.nova_logo)
+            contentDescription = activity.getString(R.string.nova_logo_description)
+            scaleType = ImageView.ScaleType.FIT_CENTER
+        }
+        header.addView(logo, LinearLayout.LayoutParams(NovaUi.dp(activity, 38), NovaUi.dp(activity, 38)).apply {
+            marginStart = NovaUi.dp(activity, 8)
+            marginEnd = NovaUi.dp(activity, 5)
+        })
         val brand = LinearLayout(activity).apply {
             orientation = LinearLayout.VERTICAL
-            setPadding(NovaUi.dp(activity, 11), 0, 0, 0)
+            setPadding(NovaUi.dp(activity, 4), 0, 0, 0)
             addView(NovaUi.label(activity, "NOVA", 19f, accent, true))
             addView(NovaUi.label(activity, "AI CHAT", 9f, mutedInk, true))
         }
@@ -204,10 +215,15 @@ class ChatScreen(
             gravity = Gravity.CENTER
             setPadding(NovaUi.dp(activity, 12), NovaUi.dp(activity, 35), NovaUi.dp(activity, 12), NovaUi.dp(activity, 35))
         }
-        val orb = NovaUi.centerLabel(activity, "✦", 42f, accent, true).apply {
+        val orb = ImageView(activity).apply {
+            setImageResource(R.drawable.nova_logo)
+            contentDescription = activity.getString(R.string.nova_logo_description)
+            scaleType = ImageView.ScaleType.FIT_CENTER
             background = GradientDrawable(GradientDrawable.Orientation.TL_BR, intArrayOf(Color.rgb(225, 184, 241), Color.rgb(164, 180, 225))).apply {
                 shape = GradientDrawable.OVAL
             }
+            val inset = NovaUi.dp(activity, 7)
+            setPadding(inset, inset, inset, inset)
         }
         welcome.addView(orb, LinearLayout.LayoutParams(NovaUi.dp(activity, 82), NovaUi.dp(activity, 82)))
         welcome.addView(NovaUi.centerLabel(activity, "How can I help you?", 23f, ink, true).apply {
