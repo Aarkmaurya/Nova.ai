@@ -168,7 +168,7 @@ class ChatScreen(
     private fun glassSurface(radius: Float, stronger: Boolean = false): GradientDrawable =
         GradientDrawable().apply {
             setColor(if (stronger) Color.rgb(255, 255, 255) else Color.argb(205, 255, 255, 255))
-            cornerRadius = NovaUi.dp(activity, radius).toFloat()
+            cornerRadius = NovaUi.dp(activity, radius.toInt()).toFloat()
             setStroke(NovaUi.dp(activity, 1), if (stronger) Color.rgb(255, 255, 255) else softStroke)
         }
 
