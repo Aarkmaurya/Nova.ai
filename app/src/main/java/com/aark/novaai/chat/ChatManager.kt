@@ -69,6 +69,37 @@ class ChatManager(context: Context) {
 
     fun size(): Int = history.length()
 
+    data class SessionSummary(val id: String, val title: String, val updatedAt: Long, val messageCount: Int)
+
+    /** Newest conversations first for the History screen. */
+    fun listSessions(): List<SessionSummary> = sessions.map { session ->
+        SessionSummary(session.optString("id"), session.optString("title", DEFAULT_TITLE),
+            session.optLong("updatedAt"), session.optJSONArray("history")?.length() ?: 0)
+    }.filter { it.messageCount > 0 }.sortedByDescending { it.updatedAt }
+
+    /** Switches to an existing locally saved conversation. */
+    fun openSession(id: String): Boolean {
+        val found = sessions.firstOrNull { it.optString("id") == id } ?: return false
+        activeSessionId = found.optString("id")
+        persist()
+        return true
+    }
+
+    fun renameSession(id: String, title: String): Boolean {
+        val found = sessions.firstOrNull { it.optString("id") == id } ?: return false
+        val clean = title.trim().replace(Regex("\\s+"), " ").take(TITLE_MAX_LENGTH)
+        if (clean.isBlank()) return false
+        found.put("title", clean); found.put("updatedAt", System.currentTimeMillis()); persist(); return true
+    }
+
+    fun deleteSession(id: String): Boolean {
+        if (sessions.size <= 1) return false
+        val removed = sessions.removeAll { it.optString("id") == id }
+        if (removed && activeSessionId == id) activeSessionId = sessions.last().optString("id")
+        if (removed) persist()
+        return removed
+    }
+
     private fun updateSessionAfterMessage(firstUserText: String?) {
         val session = activeSession()
         if (!firstUserText.isNullOrBlank() && session.optString("title") == DEFAULT_TITLE) {
