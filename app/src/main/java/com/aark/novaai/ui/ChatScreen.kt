@@ -61,7 +61,7 @@ class ChatScreen(
             setPadding(NovaUi.dp(activity, 12), NovaUi.dp(activity, 8), NovaUi.dp(activity, 12), NovaUi.dp(activity, 9))
             background = GradientDrawable(
                 GradientDrawable.Orientation.TL_BR,
-                intArrayOf(Color.rgb(232, 226, 241), Color.rgb(246, 231, 222), Color.rgb(224, 231, 249))
+                intArrayOf(Color.rgb(232, 226, 241), Color.rgb(245, 232, 225), Color.rgb(224, 231, 249))
             )
         }
         val header = LinearLayout(activity).apply {
@@ -69,7 +69,7 @@ class ChatScreen(
             gravity = Gravity.CENTER_VERTICAL
             setPadding(0, NovaUi.dp(activity, 2), 0, NovaUi.dp(activity, 2))
         }
-        val menu = roundControl("☰", 21f, ink, Color.rgb(255, 255, 255), "Open navigation") { onHome() }
+        val menu = roundControl("☰", 21f, Color.BLACK, Color.rgb(255, 255, 255), "Open navigation") { onHome() }
         header.addView(menu, LinearLayout.LayoutParams(NovaUi.dp(activity, 46), NovaUi.dp(activity, 46)))
         val brand = LinearLayout(activity).apply {
             orientation = LinearLayout.VERTICAL
@@ -78,7 +78,7 @@ class ChatScreen(
             addView(NovaUi.label(activity, "AI CHAT", 9f, mutedInk, true))
         }
         header.addView(brand, LinearLayout.LayoutParams(0, -2, 1f))
-        newChatButton = roundControl("＋", 25f, accent, Color.rgb(255, 255, 255), "New chat") { onNewChat() }
+        newChatButton = roundControl("✎", 23f, Color.BLACK, Color.rgb(255, 255, 255), "New chat") { onNewChat() }
         header.addView(newChatButton, LinearLayout.LayoutParams(NovaUi.dp(activity, 46), NovaUi.dp(activity, 46)))
         root.addView(header)
 
@@ -143,20 +143,21 @@ class ChatScreen(
             })
         }
         inputRow.addView(input, LinearLayout.LayoutParams(0, -2, 1f))
-        micButton = roundControl("mic", 17f, accent, Color.rgb(239, 237, 251), "Voice input") { onVoiceInput() }
+        micButton = roundControl("mic", 20f, Color.BLACK, Color.rgb(239, 237, 251), "Voice input") { onVoiceInput() }
         micButton.text = "🎙"
+        micButton.setTextColor(Color.BLACK)
         inputRow.addView(micButton, LinearLayout.LayoutParams(NovaUi.dp(activity, 48), NovaUi.dp(activity, 48)).apply {
             marginStart = NovaUi.dp(activity, 3)
         })
-        voiceButton = roundControl("≋", 25f, Color.WHITE, accent, "Start voice conversation") { onVoiceConversation() }
+        voiceButton = roundControl("≋", 25f, Color.BLACK, Color.rgb(239, 237, 251), "Start voice conversation") { onVoiceConversation() }
         inputRow.addView(voiceButton, LinearLayout.LayoutParams(NovaUi.dp(activity, 48), NovaUi.dp(activity, 48)).apply {
             marginStart = NovaUi.dp(activity, 7)
         })
-        sendButton = roundControl("↑", 27f, Color.WHITE, accent, "Send message") { onSend() }.apply { visibility = View.GONE }
+        sendButton = roundControl("↑", 27f, Color.BLACK, Color.rgb(225, 220, 249), "Send message") { onSend() }.apply { visibility = View.GONE }
         inputRow.addView(sendButton, LinearLayout.LayoutParams(NovaUi.dp(activity, 48), NovaUi.dp(activity, 48)).apply {
             marginStart = NovaUi.dp(activity, 7)
         })
-        stopButton = roundControl("■", 18f, Color.WHITE, Color.rgb(197, 72, 91), "Stop response") { onStop() }.apply { visibility = View.GONE }
+        stopButton = roundControl("■", 18f, Color.BLACK, Color.rgb(239, 237, 251), "Stop response") { onStop() }.apply { visibility = View.GONE }
         inputRow.addView(stopButton, LinearLayout.LayoutParams(NovaUi.dp(activity, 48), NovaUi.dp(activity, 48)).apply {
             marginStart = NovaUi.dp(activity, 7)
         })
@@ -285,16 +286,17 @@ class ChatScreen(
         val row = LinearLayout(activity).apply {
             orientation = LinearLayout.HORIZONTAL
             gravity = Gravity.CENTER_VERTICAL
-            setPadding(0, NovaUi.dp(activity, 8), 0, NovaUi.dp(activity, 2))
+            setPadding(0, NovaUi.dp(activity, 5), 0, NovaUi.dp(activity, 2))
+            setBackgroundColor(Color.TRANSPARENT)
         }
         fun action(symbol: String, description: String, onClick: () -> Unit) {
-            val button = NovaUi.centerLabel(activity, symbol, 19f, mutedInk, true).apply {
+            val button = NovaUi.centerLabel(activity, symbol, 19f, Color.BLACK, true).apply {
                 contentDescription = description
                 isClickable = true
                 isFocusable = true
                 minimumWidth = NovaUi.dp(activity, 44)
                 minimumHeight = NovaUi.dp(activity, 44)
-                background = RippleDrawable(ColorStateList.valueOf(Color.argb(40, 84, 85, 214)), glassSurface(15f), null)
+                background = RippleDrawable(ColorStateList.valueOf(Color.argb(35, 0, 0, 0)), null, null)
                 setOnClickListener { onClick() }
             }
             row.addView(button, LinearLayout.LayoutParams(0, NovaUi.dp(activity, 44), 1f).apply {
@@ -305,23 +307,6 @@ class ChatScreen(
         action("♡", "Like response") { Toast.makeText(activity, "Thanks for your feedback", Toast.LENGTH_SHORT).show() }
         action("☹", "Dislike response") { Toast.makeText(activity, "Feedback noted", Toast.LENGTH_SHORT).show() }
         action("◖))", "Listen to response") { onSpeakText(message) }
-        action("↗", "Share response") { shareResponse(message) }
-        val more = NovaUi.centerLabel(activity, "⋯", 21f, accent, true).apply {
-            contentDescription = "More response actions"
-            isClickable = true
-            isFocusable = true
-            minimumWidth = NovaUi.dp(activity, 44)
-            minimumHeight = NovaUi.dp(activity, 44)
-            background = RippleDrawable(ColorStateList.valueOf(Color.argb(40, 84, 85, 214)), glassSurface(15f), null)
-            setOnClickListener {
-                val popup = PopupMenu(activity, this)
-                popup.menu.add("Regenerate response").setOnMenuItemClickListener { onRegenerate(); true }
-                popup.menu.add("Copy response").setOnMenuItemClickListener { copyResponse(message); true }
-                popup.menu.add("Share response").setOnMenuItemClickListener { shareResponse(message); true }
-                popup.show()
-            }
-        }
-        row.addView(more, LinearLayout.LayoutParams(NovaUi.dp(activity, 44), NovaUi.dp(activity, 44)))
         container.addView(row)
     }
 
@@ -331,13 +316,6 @@ class ChatScreen(
         Toast.makeText(activity, "Copied", Toast.LENGTH_SHORT).show()
     }
 
-    private fun shareResponse(message: String) {
-        val intent = Intent(Intent.ACTION_SEND).apply {
-            type = "text/plain"
-            putExtra(Intent.EXTRA_TEXT, message)
-        }
-        activity.startActivity(Intent.createChooser(intent, "Share NOVA response"))
-    }
 
     fun rebuildChatBubbles(history: JSONArray) {
         messages.removeAllViews()
@@ -379,11 +357,11 @@ class ChatScreen(
         voiceButton.background = RippleDrawable(
             ColorStateList.valueOf(Color.argb(45, 255, 255, 255)),
             GradientDrawable().apply {
-                setColor(if (active) Color.rgb(197, 72, 91) else accent)
+                setColor(if (active) Color.rgb(239, 237, 251) else Color.rgb(239, 237, 251))
                 cornerRadius = NovaUi.dp(activity, 24).toFloat()
             }, null
         )
-        voiceButton.setTextColor(Color.WHITE)
+        voiceButton.setTextColor(Color.BLACK)
         voiceButton.contentDescription = if (active) "Stop voice conversation" else "Start voice conversation"
         setStatus(message)
     }
