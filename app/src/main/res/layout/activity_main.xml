@@ -154,7 +154,6 @@
         <EditText
             android:id="@+id/messageInput"
             android:hint="Message NOVA..."
-            android:hintTextColor="#8997AE"
             android:textColor="@color/nova_text"
             android:textColorHint="@color/nova_muted"
             android:background="@android:color/transparent"
