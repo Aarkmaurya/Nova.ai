@@ -1,6 +1,1 @@
-<?xml version="1.0" encoding="utf-8"?>
-<resources>
-    <string name="app_name">NOVA AI</string>
-    <string name="app_tagline">Your personal AI space</string>
-    <string name="nova_logo_description">NOVA AI orbital star logo</string>
-</resources>
+<resources><string name="app_name">NOVA AI</string><string name="accessibility_description">Optional NOVA interface helper, enabled only by the user.</string></resources>
