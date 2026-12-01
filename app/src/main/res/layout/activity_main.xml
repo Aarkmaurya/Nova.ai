@@ -1,0 +1,218 @@
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:orientation="vertical"
+    android:background="@color/nova_bg"
+    android:fitsSystemWindows="true"
+    android:paddingStart="16dp"
+    android:paddingEnd="16dp"
+    android:paddingTop="6dp"
+    android:paddingBottom="6dp"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent">
+
+    <LinearLayout
+        android:orientation="horizontal"
+        android:gravity="center_vertical"
+        android:layout_width="match_parent"
+        android:layout_height="58dp">
+        <ImageButton
+            android:id="@+id/menuButton"
+            android:src="@android:drawable/ic_menu_sort_by_size"
+            android:contentDescription="Open chat history"
+            android:background="?attr/selectableItemBackgroundBorderless"
+            android:tint="@color/nova_text"
+            android:layout_width="42dp"
+            android:layout_height="42dp"/>
+        <ImageView
+            android:src="@drawable/nova_logo"
+            android:contentDescription="NOVA logo"
+            android:layout_marginStart="4dp"
+            android:layout_width="38dp"
+            android:layout_height="38dp"/>
+        <LinearLayout
+            android:orientation="vertical"
+            android:layout_marginStart="9dp"
+            android:layout_width="0dp"
+            android:layout_weight="1"
+            android:layout_height="wrap_content">
+            <TextView
+                android:text="NOVA AI"
+                android:textColor="@color/nova_text"
+                android:textStyle="bold"
+                android:textSize="17sp"
+                android:letterSpacing="0.08"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"/>
+            <TextView
+                android:id="@+id/statusText"
+                android:text="● ONLINE  ·  READY"
+                android:textColor="@color/nova_teal"
+                android:textSize="10sp"
+                android:letterSpacing="0.08"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"/>
+        </LinearLayout>
+        <ImageButton
+            android:id="@+id/newChatButton"
+            android:src="@android:drawable/ic_input_add"
+            android:contentDescription="New chat"
+            android:background="?attr/selectableItemBackgroundBorderless"
+            android:tint="@color/nova_text"
+            android:layout_width="42dp"
+            android:layout_height="42dp"/>
+        <ImageButton
+            android:id="@+id/settingsButton"
+            android:src="@android:drawable/ic_menu_preferences"
+            android:contentDescription="Settings"
+            android:background="?attr/selectableItemBackgroundBorderless"
+            android:tint="@color/nova_text"
+            android:layout_width="42dp"
+            android:layout_height="42dp"/>
+    </LinearLayout>
+
+    <LinearLayout
+        android:orientation="vertical"
+        android:gravity="center"
+        android:background="@drawable/panel_glass"
+        android:padding="10dp"
+        android:layout_marginTop="4dp"
+        android:layout_marginBottom="12dp"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content">
+        <com.aark.novaai.OrbView
+            android:id="@+id/orbView"
+            android:layout_width="match_parent"
+            android:layout_height="136dp"/>
+        <TextView
+            android:text="HOW CAN I HELP?"
+            android:textColor="@color/nova_text"
+            android:textStyle="bold"
+            android:textSize="18sp"
+            android:letterSpacing="0.11"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"/>
+        <TextView
+            android:text="Your personal intelligence, ready for the next task."
+            android:textColor="@color/nova_muted"
+            android:textSize="12sp"
+            android:gravity="center"
+            android:layout_marginTop="3dp"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"/>
+        <LinearLayout
+            android:orientation="horizontal"
+            android:gravity="center"
+            android:layout_marginTop="10dp"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content">
+            <TextView android:text="CHAT" android:textColor="@color/nova_teal" android:textSize="10sp" android:paddingHorizontal="13dp" android:paddingVertical="6dp" android:background="@drawable/chip_bg" android:layout_width="wrap_content" android:layout_height="wrap_content"/>
+            <TextView android:text="VOICE" android:textColor="@color/nova_muted" android:textSize="10sp" android:paddingHorizontal="13dp" android:paddingVertical="6dp" android:layout_marginStart="7dp" android:background="@drawable/chip_bg" android:layout_width="wrap_content" android:layout_height="wrap_content"/>
+            <TextView android:text="VISION · BETA" android:textColor="@color/nova_muted" android:textSize="10sp" android:paddingHorizontal="13dp" android:paddingVertical="6dp" android:layout_marginStart="7dp" android:background="@drawable/chip_bg" android:layout_width="wrap_content" android:layout_height="wrap_content"/>
+        </LinearLayout>
+    </LinearLayout>
+
+    <TextView
+        android:text="CONVERSATION"
+        android:textColor="@color/nova_muted"
+        android:textStyle="bold"
+        android:textSize="10sp"
+        android:letterSpacing="0.16"
+        android:layout_marginBottom="7dp"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"/>
+
+    <ScrollView
+        android:id="@+id/chatScroll"
+        android:fillViewport="true"
+        android:clipToPadding="false"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1">
+        <LinearLayout
+            android:id="@+id/messageContainer"
+            android:orientation="vertical"
+            android:paddingBottom="12dp"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"/>
+    </ScrollView>
+
+    <LinearLayout
+        android:orientation="horizontal"
+        android:gravity="center_vertical"
+        android:background="@drawable/composer_bg"
+        android:padding="6dp"
+        android:layout_marginTop="8dp"
+        android:layout_width="match_parent"
+        android:layout_height="58dp">
+        <ImageButton
+            android:id="@+id/micButton"
+            android:src="@android:drawable/ic_btn_speak_now"
+            android:contentDescription="Voice input"
+            android:background="?attr/selectableItemBackgroundBorderless"
+            android:tint="@color/nova_teal"
+            android:layout_width="42dp"
+            android:layout_height="42dp"/>
+        <EditText
+            android:id="@+id/messageInput"
+            android:hint="Message NOVA..."
+            android:hintTextColor="#8997AE"
+            android:textColor="@color/nova_text"
+            android:textColorHint="@color/nova_muted"
+            android:background="@android:color/transparent"
+            android:paddingStart="8dp"
+            android:paddingEnd="8dp"
+            android:singleLine="true"
+            android:imeOptions="actionSend"
+            android:inputType="textCapSentences|textMultiLine"
+            android:layout_width="0dp"
+            android:layout_weight="1"
+            android:layout_height="match_parent"/>
+        <ImageButton
+            android:id="@+id/voiceModeButton"
+            android:src="@android:drawable/ic_lock_silent_mode_off"
+            android:contentDescription="Start voice conversation"
+            android:background="?attr/selectableItemBackgroundBorderless"
+            android:tint="@color/nova_violet"
+            android:layout_width="40dp"
+            android:layout_height="42dp"/>
+        <ImageButton
+            android:id="@+id/sendButton"
+            android:src="@android:drawable/ic_menu_send"
+            android:contentDescription="Send message"
+            android:background="@drawable/button_round"
+            android:tint="@color/nova_teal"
+            android:layout_width="42dp"
+            android:layout_height="42dp"/>
+    </LinearLayout>
+
+    <LinearLayout
+        android:orientation="horizontal"
+        android:gravity="center"
+        android:layout_marginTop="6dp"
+        android:layout_width="match_parent"
+        android:layout_height="38dp">
+        <TextView
+            android:text="NOVA  ·  YOU'RE IN CONTROL"
+            android:textColor="@color/nova_muted"
+            android:textSize="9sp"
+            android:letterSpacing="0.12"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"/>
+        <View android:layout_width="0dp" android:layout_weight="1" android:layout_height="1dp"/>
+        <ImageButton
+            android:id="@+id/visionButton"
+            android:src="@android:drawable/ic_menu_view"
+            android:contentDescription="Screen vision status"
+            android:background="?attr/selectableItemBackgroundBorderless"
+            android:tint="@color/nova_muted"
+            android:layout_width="34dp"
+            android:layout_height="34dp"/>
+        <ImageButton
+            android:id="@+id/mobileButton"
+            android:src="@android:drawable/ic_menu_manage"
+            android:contentDescription="Android accessibility settings"
+            android:background="?attr/selectableItemBackgroundBorderless"
+            android:tint="@color/nova_muted"
+            android:layout_width="34dp"
+            android:layout_height="34dp"/>
+    </LinearLayout>
+</LinearLayout>

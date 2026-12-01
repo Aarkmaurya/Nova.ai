@@ -1,0 +1,61 @@
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:background="@color/nova_bg"
+    android:fitsSystemWindows="true"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent">
+    <LinearLayout
+        android:orientation="vertical"
+        android:paddingStart="18dp"
+        android:paddingEnd="18dp"
+        android:paddingTop="18dp"
+        android:paddingBottom="28dp"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content">
+
+        <LinearLayout android:orientation="horizontal" android:gravity="center_vertical" android:layout_width="match_parent" android:layout_height="52dp">
+            <ImageButton android:id="@+id/backButton" android:src="@android:drawable/ic_media_previous" android:contentDescription="Back" android:background="?attr/selectableItemBackgroundBorderless" android:tint="@color/nova_text" android:layout_width="42dp" android:layout_height="42dp"/>
+            <TextView android:text="NOVA SETTINGS" android:textColor="@color/nova_text" android:textSize="19sp" android:textStyle="bold" android:letterSpacing="0.08" android:layout_marginStart="10dp" android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content"/>
+            <TextView android:id="@+id/saveKeyButton" android:text="SAVE" android:textColor="@color/nova_teal" android:textStyle="bold" android:textSize="13sp" android:padding="10dp" android:layout_width="wrap_content" android:layout_height="wrap_content"/>
+        </LinearLayout>
+
+        <TextView android:text="PERSONALISE YOUR ASSISTANT" android:textColor="@color/nova_muted" android:textSize="10sp" android:letterSpacing="0.16" android:layout_marginTop="12dp" android:layout_marginBottom="10dp" android:layout_width="wrap_content" android:layout_height="wrap_content"/>
+
+        <LinearLayout android:orientation="vertical" android:background="@drawable/panel_glass" android:padding="16dp" android:layout_width="match_parent" android:layout_height="wrap_content">
+            <TextView android:text="01  ·  GEMINI API KEY" android:textColor="@color/nova_teal" android:textStyle="bold" android:textSize="12sp" android:letterSpacing="0.08" android:layout_width="wrap_content" android:layout_height="wrap_content"/>
+            <EditText android:id="@+id/apiKeyInput" android:hint="Paste your Gemini API key" android:inputType="textPassword" android:textColor="@color/nova_text" android:hintTextColor="@color/nova_muted" android:background="@drawable/input_bg" android:padding="14dp" android:layout_marginTop="10dp" android:layout_width="match_parent" android:layout_height="52dp"/>
+            <TextView android:text="Stored on this device. Never share your key or add it to source code." android:textColor="@color/nova_muted" android:textSize="11sp" android:layout_marginTop="7dp" android:layout_width="match_parent" android:layout_height="wrap_content"/>
+        </LinearLayout>
+
+        <LinearLayout android:orientation="vertical" android:background="@drawable/panel_glass" android:padding="16dp" android:layout_marginTop="12dp" android:layout_width="match_parent" android:layout_height="wrap_content">
+            <TextView android:text="02  ·  AI MODEL" android:textColor="@color/nova_teal" android:textStyle="bold" android:textSize="12sp" android:letterSpacing="0.08" android:layout_width="wrap_content" android:layout_height="wrap_content"/>
+            <Spinner android:id="@+id/modelSpinner" android:layout_marginTop="8dp" android:background="@drawable/input_bg" android:padding="8dp" android:layout_width="match_parent" android:layout_height="50dp"/>
+            <TextView android:text="The selected model is used for text generation. Live audio models are not connected in this build." android:textColor="@color/nova_muted" android:textSize="11sp" android:layout_marginTop="6dp" android:layout_width="match_parent" android:layout_height="wrap_content"/>
+        </LinearLayout>
+
+        <LinearLayout android:orientation="vertical" android:background="@drawable/panel_glass" android:padding="16dp" android:layout_marginTop="12dp" android:layout_width="match_parent" android:layout_height="wrap_content">
+            <TextView android:text="03  ·  VOICE" android:textColor="@color/nova_teal" android:textStyle="bold" android:textSize="12sp" android:letterSpacing="0.08" android:layout_width="wrap_content" android:layout_height="wrap_content"/>
+            <Spinner android:id="@+id/voiceSpinner" android:layout_marginTop="8dp" android:background="@drawable/input_bg" android:padding="8dp" android:layout_width="match_parent" android:layout_height="50dp"/>
+            <TextView android:text="Voice input currently uses Android speech recognition. Voice selection is saved for the planned speech-output integration." android:textColor="@color/nova_muted" android:textSize="11sp" android:layout_marginTop="6dp" android:layout_width="match_parent" android:layout_height="wrap_content"/>
+        </LinearLayout>
+
+        <LinearLayout android:orientation="vertical" android:background="@drawable/panel_glass" android:padding="16dp" android:layout_marginTop="12dp" android:layout_width="match_parent" android:layout_height="wrap_content">
+            <TextView android:text="04  ·  PERSONALITY" android:textColor="@color/nova_teal" android:textStyle="bold" android:textSize="12sp" android:letterSpacing="0.08" android:layout_width="wrap_content" android:layout_height="wrap_content"/>
+            <Spinner android:id="@+id/personalitySpinner" android:layout_marginTop="8dp" android:background="@drawable/input_bg" android:padding="8dp" android:layout_width="match_parent" android:layout_height="50dp"/>
+            <EditText android:id="@+id/userNameInput" android:hint="How should NOVA address you? (optional)" android:singleLine="true" android:textColor="@color/nova_text" android:hintTextColor="@color/nova_muted" android:background="@drawable/input_bg" android:padding="14dp" android:layout_marginTop="10dp" android:layout_width="match_parent" android:layout_height="52dp"/>
+        </LinearLayout>
+
+        <LinearLayout android:orientation="vertical" android:background="@drawable/panel_glass" android:padding="16dp" android:layout_marginTop="12dp" android:layout_width="match_parent" android:layout_height="wrap_content">
+            <TextView android:text="05  ·  ANDROID PERMISSIONS" android:textColor="@color/nova_teal" android:textStyle="bold" android:textSize="12sp" android:letterSpacing="0.08" android:layout_width="wrap_content" android:layout_height="wrap_content"/>
+            <TextView android:text="Microphone access is requested only when you use voice input. Accessibility can be enabled manually in Android Settings. This build does not yet perform screen reading, automated taps, background wake-word listening, or MediaProjection capture." android:textColor="@color/nova_muted" android:textSize="12sp" android:lineSpacingExtra="3dp" android:layout_marginTop="9dp" android:layout_width="match_parent" android:layout_height="wrap_content"/>
+            <Button android:id="@+id/accessibilityButton" android:text="OPEN ACCESSIBILITY SETTINGS" android:textAllCaps="false" android:layout_marginTop="12dp" android:layout_width="match_parent" android:layout_height="48dp"/>
+        </LinearLayout>
+
+        <LinearLayout android:orientation="vertical" android:background="@drawable/panel_glass" android:padding="16dp" android:layout_marginTop="12dp" android:layout_width="match_parent" android:layout_height="wrap_content">
+            <TextView android:text="06  ·  MEMORY CORE" android:textColor="@color/nova_teal" android:textStyle="bold" android:textSize="12sp" android:letterSpacing="0.08" android:layout_width="wrap_content" android:layout_height="wrap_content"/>
+            <TextView android:text="Chat messages are stored locally on this device. Long-term personal memory, routines and searchable memory management are not implemented yet." android:textColor="@color/nova_muted" android:textSize="12sp" android:lineSpacingExtra="3dp" android:layout_marginTop="9dp" android:layout_width="match_parent" android:layout_height="wrap_content"/>
+            <Button android:id="@+id/clearMemoryButton" android:text="CLEAR LOCAL CHAT DATA" android:textAllCaps="false" android:layout_marginTop="12dp" android:layout_width="match_parent" android:layout_height="48dp"/>
+        </LinearLayout>
+
+        <TextView android:text="NOVA follows user consent and Android permission boundaries. It will not request passwords or OTPs, silently monitor the screen, or send consequential messages without confirmation." android:textColor="@color/nova_muted" android:textSize="11sp" android:lineSpacingExtra="3dp" android:layout_marginTop="18dp" android:layout_width="match_parent" android:layout_height="wrap_content"/>
+    </LinearLayout>
+</ScrollView>
