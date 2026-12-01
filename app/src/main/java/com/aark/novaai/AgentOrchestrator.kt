@@ -18,7 +18,7 @@ class AgentOrchestrator(private val context: Context) {
   if (normalized.startsWith("open website ")) {
    val raw = command.substringAfter("open website ").trim()
    val uri = runCatching { Uri.parse(if (raw.startsWith("http")) raw else "https://$raw") }.getOrNull()
-   if (uri?.scheme in listOf("http", "https") && !uri.host.isNullOrBlank()) {
+   if (uri != null && uri.scheme in listOf("http", "https") && !uri.host.isNullOrBlank()) {
     context.startActivity(Intent(Intent.ACTION_VIEW, uri).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
     return Result(true, "Opened the website in your default browser. Please verify the page.")
    }
