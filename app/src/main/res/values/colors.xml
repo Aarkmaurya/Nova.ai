@@ -1,10 +1,13 @@
-<?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <color name="nova_indigo">#5455D6</color>
-    <color name="nova_lavender">#A4B4E1</color>
-    <color name="nova_lilac">#E1B8F1</color>
-    <color name="nova_peach">#E8CCB5</color>
-    <color name="nova_background">#F5E8E1</color>
-    <color name="nova_ink">#191822</color>
-    <color name="nova_icon_background">#5455D6</color>
+    <color name="nova_bg">#090D18</color>
+    <color name="nova_panel">#151C2D</color>
+    <color name="nova_panel_soft">#1D263A</color>
+    <color name="nova_teal">#72E6F2</color>
+    <color name="nova_violet">#B7A7FF</color>
+    <color name="nova_peach">#FFD2B8</color>
+    <color name="nova_text">#F3F4FA</color>
+    <color name="nova_muted">#A7B0C5</color>
+    <color name="nova_line">#344158</color>
+    <color name="nova_user">#34435C</color>
+    <color name="nova_assistant">#182337</color>
 </resources>
