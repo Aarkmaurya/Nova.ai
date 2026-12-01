@@ -1,33 +1,22 @@
-# NOVA AI Memory 16 — Resource Foundation & Original App Identity
-Date: 2026-11-29
+# NOVA AI Project Memory 16 — Fresh Autonomous Foundation
+Date: 2026-11-30
 
-## Source baseline
-- Input: `NOVA_AI_Phase_2_Full_App_UI_History_v0.3.0.zip`
-- ZIP contained 67 entries and passed `zipfile.testzip()` integrity validation.
-- Project uses Kotlin + Android Views created programmatically; no `app/src/main/res/` folder was present in the supplied archive.
-- Existing package/application ID: `com.aark.novaai`.
+User requested a new Android source project from scratch without requiring the previous ZIP. This baseline is not a reconstruction of the prior APK internals.
 
-## Changes in this update
-- Added `app/src/main/res/values/colors.xml`, `strings.xml`, and `styles.xml`.
-- Added an original NOVA orbital-star vector mark at `drawable/nova_logo.xml`.
-- Added a gradient launcher background and adaptive launcher icon definitions in `mipmap-anydpi-v26/`.
-- Updated `AndroidManifest.xml` to use resource-backed app name, launcher icon, round icon, and `NovaTheme`.
-- Integrated the vector mark into Dashboard branding, Dashboard hero, Chat header, and Chat welcome area.
-- Incremented app version from `0.3.0` (3) to `0.3.1` (4).
-- Updated `README.md`, `VERSIONING.md`, and `UI_REDESIGN_CHANGELOG.md`.
+Identity: NOVA — The Autonomous Android Intelligence. Core loop: Understand → Observe → Think → Plan → Execute → Verify → Report. Professional, calm, confident butler personality; Hindi/English/Hinglish; respectfully use Sir when natural; never claim unverified success.
 
-## Preserved
-- Existing Kotlin package structure and programmatic Android Views architecture.
-- Gemini streaming/cancellation, local chat history, API key manager, voice input, TTS and existing settings code were not intentionally rewritten in this branding/resource update.
-- Earlier `memory1.md` through `memory15.md` were preserved unchanged.
+Baseline:
+- Package com.aark.novaai
+- versionName 0.4.0, versionCode 5
+- Kotlin + Android Views/XML, JDK 17, compileSdk 35, minSdk 26
+- Gemini REST chat using gemini-2.5-flash; user enters own API key.
+- Animated orbital AI core, local chat history, speech recognition, settings, safe allow-listed app launching.
+- Accessibility service is declared but is a placeholder; no automation is active.
+- Screen Vision, OCR, full agent planner, TTS playback controls, extracted memory and Obscura integration are pending.
+- Source has not been Gradle-built or device-tested in this environment.
 
-## Known issues / next work
-- Chat hamburger currently routes to Home rather than a real side navigation drawer.
-- Like/Dislike controls currently show Toast messages only; persistent feedback is not implemented yet.
-- Rename/search/export and richer chat management need separate audit/implementation.
-- Complete UI/UX audit and functionality review remain in the roadmap.
+Screen recording inspected: dark teal/cyan UI, orbital animated core with changing states, conversation panel, bottom online/vision/mic/history controls, settings for model/voice/personality/permissions/memory and automation.
 
-## Validation status
-- Source ZIP integrity passed before editing.
-- XML well-formedness and resource references must be checked in the packaging step.
-- No Android Gradle build or physical-device runtime test has been performed in this environment. GitHub Actions/device verification is required.
+Obscura is a separate Rust/V8 headless browser with CDP and MCP. Treat as a separately hosted authenticated service, not bundled into APK. Do not expose unauthenticated CDP.
+
+Build in safe phases with consent, allow-lists, bounded actions, verification and honest capability reporting.
