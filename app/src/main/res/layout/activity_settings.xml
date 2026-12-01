@@ -22,7 +22,7 @@
 
         <LinearLayout android:orientation="vertical" android:background="@drawable/panel_glass" android:padding="16dp" android:layout_width="match_parent" android:layout_height="wrap_content">
             <TextView android:text="01  ·  GEMINI API KEY" android:textColor="@color/nova_teal" android:textStyle="bold" android:textSize="12sp" android:letterSpacing="0.08" android:layout_width="wrap_content" android:layout_height="wrap_content"/>
-            <EditText android:id="@+id/apiKeyInput" android:hint="Paste your Gemini API key" android:inputType="textPassword" android:textColor="@color/nova_text" android:hintTextColor="@color/nova_muted" android:background="@drawable/input_bg" android:padding="14dp" android:layout_marginTop="10dp" android:layout_width="match_parent" android:layout_height="52dp"/>
+            <EditText android:id="@+id/apiKeyInput" android:hint="Paste your Gemini API key" android:inputType="textPassword" android:textColor="@color/nova_text" android:textColorHint="@color/nova_muted" android:background="@drawable/input_bg" android:padding="14dp" android:layout_marginTop="10dp" android:layout_width="match_parent" android:layout_height="52dp"/>
             <TextView android:text="Stored on this device. Never share your key or add it to source code." android:textColor="@color/nova_muted" android:textSize="11sp" android:layout_marginTop="7dp" android:layout_width="match_parent" android:layout_height="wrap_content"/>
         </LinearLayout>
 
@@ -41,7 +41,7 @@
         <LinearLayout android:orientation="vertical" android:background="@drawable/panel_glass" android:padding="16dp" android:layout_marginTop="12dp" android:layout_width="match_parent" android:layout_height="wrap_content">
             <TextView android:text="04  ·  PERSONALITY" android:textColor="@color/nova_teal" android:textStyle="bold" android:textSize="12sp" android:letterSpacing="0.08" android:layout_width="wrap_content" android:layout_height="wrap_content"/>
             <Spinner android:id="@+id/personalitySpinner" android:layout_marginTop="8dp" android:background="@drawable/input_bg" android:padding="8dp" android:layout_width="match_parent" android:layout_height="50dp"/>
-            <EditText android:id="@+id/userNameInput" android:hint="How should NOVA address you? (optional)" android:singleLine="true" android:textColor="@color/nova_text" android:hintTextColor="@color/nova_muted" android:background="@drawable/input_bg" android:padding="14dp" android:layout_marginTop="10dp" android:layout_width="match_parent" android:layout_height="52dp"/>
+            <EditText android:id="@+id/userNameInput" android:hint="How should NOVA address you? (optional)" android:singleLine="true" android:textColor="@color/nova_text" android:textColorHint="@color/nova_muted" android:background="@drawable/input_bg" android:padding="14dp" android:layout_marginTop="10dp" android:layout_width="match_parent" android:layout_height="52dp"/>
         </LinearLayout>
 
         <LinearLayout android:orientation="vertical" android:background="@drawable/panel_glass" android:padding="16dp" android:layout_marginTop="12dp" android:layout_width="match_parent" android:layout_height="wrap_content">
